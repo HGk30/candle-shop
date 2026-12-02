@@ -13,17 +13,24 @@ function saveCart(cart) {
 }
 
 function addToCart(productId) {
-    const cart = getCart();
-    const item = cart.find(entry => entry.id === productId);
+  const cart = getCart();
+  const item = cart.find(entry => entry.id === productId);
 
-    if (item) {
-        item.quantity += 1;
-    } else {
-        cart.push({ id: productId, quantity: 1 });
+  if (item) {
+    item.quantity += 1;
+  } else {
+    cart.push({ id: productId, quantity: 1 });
+  }
+
+  saveCart(cart);
+  updateCartCount();
+
+  if (typeof trackAddToCart === "function") {
+    const product = products.find(entry => entry.id === productId);
+    if (product) {
+      trackAddToCart(product, 1);
     }
-
-    saveCart(cart);
-    updateCartCount();
+  }
 }
 
 function getCartCount() {

@@ -23,3 +23,16 @@ function trackViewItem(product) {
     }
   });
 }
+function trackAddToCart(product, quantity) {
+  const qty = quantity || 1;
+
+  window.dataLayer.push({ ecommerce: null });
+  window.dataLayer.push({
+    event: "add_to_cart",
+    ecommerce: {
+      currency: CURRENCY,
+      value: product.price * qty,
+      items: [toItem(product, qty)]
+    }
+  });
+}
