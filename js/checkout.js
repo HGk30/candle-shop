@@ -25,6 +25,10 @@ function renderSummary() {
       <span>${details.total} грн</span>
     </div>
   `;
+  
+  if (typeof trackBeginCheckout === "function") {
+    trackBeginCheckout(details);
+  }
 }
 
 checkoutForm.addEventListener("submit", function (event) {

@@ -38,6 +38,10 @@ function renderThankYou() {
     <p class="muted-note">Це демо-магазин: замовлення нікуди не надсилається.</p>
     <a class="button-link" href="index.html">Повернутися до каталогу</a>
   `;
+  
+  if (typeof trackPurchase === "function") {
+    trackPurchase(order);
+  }
 }
 
 renderThankYou();

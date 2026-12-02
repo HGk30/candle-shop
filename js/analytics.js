@@ -36,3 +36,32 @@ function trackAddToCart(product, quantity) {
     }
   });
 }
+function trackBeginCheckout(details) {
+  window.dataLayer.push({ ecommerce: null });
+  window.dataLayer.push({
+    event: "begin_checkout",
+    ecommerce: {
+      currency: CURRENCY,
+      value: details.total,
+      items: details.items.map(item => toItem(item, item.quantity))
+    }
+  });
+}
+const TRACKED_ORDER_KEY = "candle-shop-tracked-order";
+
+function trackPurchase(order) {
+  if (localStorage.getItem(TRACKED_ORDER_KEY) === order.id) return;
+
+  window.dataLayer.push({ ecommerce: null });
+  window.dataLayer.push({
+    event: "purchase",
+    ecommerce: {
+      transaction_id: order.id,
+      currency: CURRENCY,
+      value: order.total,
+      items: order.items.map(item => toItem(item, item.quantity))
+    }
+  });
+
+  localStorage.setItem(TRACKED_ORDER_KEY, order.id);
+}
