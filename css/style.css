@@ -488,3 +488,46 @@ nav > a {
   align-items: center;
   gap: 0.5rem;
 }
+.card-link {
+  display: block;
+}
+
+.product-detail-layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.product-detail-layout img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.product-detail-info h1 {
+  margin-top: 0;
+}
+
+.product-detail-info .product-description,
+.product-detail-info .product-price {
+  margin: 0 0 1rem;
+}
+
+.product-detail-info .product-price {
+  font-size: 1.5rem;
+}
+
+.product-detail-info button {
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .product-detail-layout {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .product-detail-info button {
+    width: auto;
+  }
+}
