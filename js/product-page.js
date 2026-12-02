@@ -30,6 +30,8 @@ function renderProduct() {
       </div>
     </div>
   `;
+
+  trackViewItem(product);
 }
 
 productDetail.addEventListener("click", function (event) {
