@@ -1,5 +1,6 @@
 const cartItems = document.getElementById("cart-items");
 const cartTotal = document.getElementById("cart-total");
+const checkoutLink = document.getElementById("checkout-link");
 
 function renderCart() {
   const cart = getCart();
@@ -7,6 +8,7 @@ function renderCart() {
   if (cart.length === 0) {
     cartItems.innerHTML = '<p class="empty-message">Кошик порожній. <a href="index.html">Перейти до каталогу</a></p>';
     cartTotal.textContent = "";
+    checkoutLink.style.display = "none";
     return;
   }
 
@@ -39,6 +41,7 @@ function renderCart() {
 
   cartItems.innerHTML = rowsHtml;
   cartTotal.textContent = "Разом: " + total + " грн";
+  checkoutLink.style.display = "";
 }
 
 cartItems.addEventListener("click", function (event) {

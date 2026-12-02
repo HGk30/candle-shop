@@ -2,9 +2,16 @@
 <html lang="uk">
 
 <head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M37V44N6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Кошик — Свічки</title>
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -15,7 +22,10 @@
 
 <body>
     <header>
-        <a href="index.html">Свічки</a>
+        <a class="logo" href="index.html">
+            <img src="img/logo.svg" alt="" width="32" height="32">
+            <span>Свічки</span>
+        </a>
         <nav>
             <div class="nav-item has-dropdown">
                 <a href="index.html">Каталог</a>
@@ -44,7 +54,10 @@
     <main>
         <h1>Кошик</h1>
         <section id="cart-items"></section>
-        <p class="cart-total" id="cart-total"></p>
+        <div class="cart-summary">
+            <p class="cart-total" id="cart-total"></p>
+            <a class="button-link" id="checkout-link" href="checkout.html">Оформити замовлення</a>
+        </div>
     </main>
 
     <footer>
